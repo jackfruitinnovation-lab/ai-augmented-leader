@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The AI-Augmented Leader — DSSE, IIT Bombay</title>
+<meta name="description" content="A 3-day in-person executive programme at IIT Bombay for senior leaders. DSSE-led. Inaugural cohort: Q3 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --color-primary: #0F4C81;
+    --color-primary-dark: #0A3457;
+    --color-accent: #B85C38;
+    --color-text: #1F2937;
+    --color-text-muted: #5B6470;
+    --color-bg: #FFFFFF;
+    --color-bg-warm: #FAF8F4;
+    --color-bg-cool: #F4F7FB;
+    --color-border: #E5E7EB;
+    --color-border-strong: #CBD5E1;
+    --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --max-width: 1100px;
+    --max-width-narrow: 760px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-text);
+    background: var(--color-bg);
+    line-height: 1.6;
+    font-size: 17px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  .container-narrow {
+    max-width: var(--max-width-narrow);
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  /* TOP BAR / LOCKUP */
+  .topbar {
+    border-bottom: 1px solid var(--color-border);
+    padding: 18px 0;
+  }
+  .topbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .lockup {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .lockup-mark {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: 18px;
+    letter-spacing: -0.02em;
+  }
+  .lockup-text {
+    line-height: 1.2;
+  }
+  .lockup-title {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--color-text);
+    letter-spacing: 0.02em;
+  }
+  .lockup-sub {
+    font-size: 12px;
+    color: var(--color-text-muted);
+    margin-top: 2px;
+  }
+  .topbar-cta {
+    font-size: 14px;
+    color: var(--color-primary);
+    font-weight: 500;
+    text-decoration: none;
+    border: 1px solid var(--color-border-strong);
+    padding: 8px 14px;
+    border-radius: var(--radius-sm);
+    transition: all 0.15s ease;
+  }
+  .topbar-cta:hover {
+    background: var(--color-primary);
+    color: #fff;
+    border-color: var(--color-primary);
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--color-bg-cool);
+    padding: 110px 0 100px;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .hero-eyebrow {
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+    font-weight: 500;
+    margin-bottom: 22px;
+  }
+  .hero-headline {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    font-size: clamp(40px, 6vw, 64px);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    color: var(--color-text);
+    margin-bottom: 24px;
+    max-width: 18ch;
+  }
+  .hero-subhead {
+    font-size: 20px;
+    line-height: 1.5;
+    color: var(--color-text-muted);
+    max-width: 42ch;
+    margin-bottom: 38px;
+  }
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: var(--color-primary);
+    color: #fff;
+    padding: 14px 26px;
+    border-radius: var(--radius-sm);
+    font-weight: 500;
+    font-size: 16px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: background 0.15s ease;
+    font-family: var(--font-sans);
+  }
+  .btn-primary:hover { background: var(--color-primary-dark); }
+  .btn-text {
+    color: var(--color-text-muted);
+    font-size: 15px;
+    text-decoration: none;
+  }
+  .btn-text:hover { color: var(--color-primary); }
+  .hero-meta {
+    margin-top: 56px;
+    display: flex;
+    gap: 48px;
+    flex-wrap: wrap;
+    font-size: 14px;
+    color: var(--color-text-muted);
+  }
+  .hero-meta-item strong {
+    display: block;
+    color: var(--color-text);
+    font-weight: 500;
+    font-size: 15px;
+    margin-bottom: 2px;
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 88px 0;
+  }
+  section.alt { background: var(--color-bg-warm); }
+  section.cool { background: var(--color-bg-cool); }
+
+  .section-eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+    font-weight: 500;
+    margin-bottom: 18px;
+  }
+  .section-title {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    font-size: clamp(28px, 3.6vw, 40px);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    color: var(--color-text);
+    margin-bottom: 22px;
+    max-width: 22ch;
+  }
+  .section-lede {
+    font-size: 19px;
+    color: var(--color-text-muted);
+    line-height: 1.55;
+    max-width: 60ch;
+    margin-bottom: 0;
+  }
+  .section-lede + .section-lede {
+    margin-top: 18px;
+  }
+
+  /* DIFFERENTIATION GRID */
+  .diff-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+    margin-top: 56px;
+  }
+  .diff-card {
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 28px 26px;
+    transition: border-color 0.15s ease;
+  }
+  .diff-card:hover { border-color: var(--color-border-strong); }
+  .diff-card-num {
+    font-family: var(--font-serif);
+    font-size: 14px;
+    color: var(--color-accent);
+    font-weight: 500;
+    margin-bottom: 16px;
+    letter-spacing: 0.04em;
+  }
+  .diff-card-title {
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: 17px;
+    color: var(--color-text);
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+  .diff-card-body {
+    font-size: 15px;
+    color: var(--color-text-muted);
+    line-height: 1.55;
+  }
+
+  /* JOURNEY */
+  .journey {
+    margin-top: 56px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  @media (min-width: 800px) {
+    .journey { grid-template-columns: repeat(2, 1fr); }
+    .journey-followup { grid-column: span 2; }
+  }
+  .journey-card {
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: 32px 30px;
+  }
+  .journey-day {
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+  .journey-title {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    font-size: 22px;
+    color: var(--color-text);
+    margin-bottom: 18px;
+    letter-spacing: -0.005em;
+  }
+  .journey-list {
+    list-style: none;
+    padding: 0;
+  }
+  .journey-list li {
+    font-size: 15px;
+    color: var(--color-text-muted);
+    line-height: 1.55;
+    padding-left: 22px;
+    position: relative;
+    margin-bottom: 10px;
+  }
+  .journey-list li:last-child { margin-bottom: 0; }
+  .journey-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 9px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--color-primary);
+  }
+  .journey-followup {
+    background: var(--color-primary);
+    color: #fff;
+    border: none;
+  }
+  .journey-followup .journey-day { color: rgba(255,255,255,0.7); }
+  .journey-followup .journey-title { color: #fff; }
+  .journey-followup .journey-list li { color: rgba(255,255,255,0.85); }
+  .journey-followup .journey-list li::before { background: rgba(255,255,255,0.85); }
+
+  /* OUTCOMES */
+  .outcomes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 28px;
+    margin-top: 56px;
+  }
+  .outcome {
+    padding: 0;
+  }
+  .outcome-num {
+    font-family: var(--font-serif);
+    font-size: 32px;
+    font-weight: 500;
+    color: var(--color-primary);
+    line-height: 1;
+    margin-bottom: 14px;
+    letter-spacing: -0.02em;
+  }
+  .outcome-text {
+    font-size: 15.5px;
+    line-height: 1.55;
+    color: var(--color-text);
+  }
+
+  /* TEAM */
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 32px;
+    margin-top: 56px;
+  }
+  .team-member {
+    text-align: left;
+  }
+  .team-photo {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    background: var(--color-bg-cool);
+    border: 1px solid var(--color-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-serif);
+    font-size: 28px;
+    font-weight: 500;
+    color: var(--color-primary);
+    margin-bottom: 18px;
+    letter-spacing: -0.02em;
+  }
+  .team-role {
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+  .team-name {
+    font-family: var(--font-serif);
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--color-text);
+    margin-bottom: 12px;
+    letter-spacing: -0.005em;
+  }
+  .team-bio {
+    font-size: 14.5px;
+    color: var(--color-text-muted);
+    line-height: 1.55;
+  }
+
+  /* FORMAT STRIP */
+  .format-strip {
+    margin-top: 48px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 28px;
+    padding: 36px 32px;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+  }
+  .format-item-label {
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+  .format-item-value {
+    font-size: 16px;
+    color: var(--color-text);
+    font-weight: 500;
+    line-height: 1.4;
+  }
+  .format-pricing-note {
+    margin-top: 24px;
+    font-size: 14px;
+    color: var(--color-text-muted);
+    font-style: italic;
+  }
+
+  /* FAQ */
+  .faq {
+    margin-top: 48px;
+    border-top: 1px solid var(--color-border);
+  }
+  .faq-item {
+    border-bottom: 1px solid var(--color-border);
+    padding: 24px 0;
+  }
+  .faq-q {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    font-size: 19px;
+    color: var(--color-text);
+    margin-bottom: 12px;
+    line-height: 1.35;
+  }
+  .faq-a {
+    font-size: 15.5px;
+    color: var(--color-text-muted);
+    line-height: 1.6;
+    max-width: 65ch;
+  }
+
+  /* FINAL CTA */
+  .final-cta {
+    background: var(--color-primary);
+    color: #fff;
+    padding: 100px 0;
+    text-align: left;
+  }
+  .final-cta .section-title {
+    color: #fff;
+  }
+  .final-cta-lede {
+    font-size: 19px;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.55;
+    max-width: 56ch;
+    margin-bottom: 40px;
+  }
+  .final-cta .btn-primary {
+    background: #fff;
+    color: var(--color-primary);
+  }
+  .final-cta .btn-primary:hover {
+    background: var(--color-bg-warm);
+  }
+
+  /* FORM */
+  .form-section {
+    background: var(--color-bg-warm);
+  }
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-top: 36px;
+  }
+  @media (min-width: 700px) {
+    .form-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .form-grid .full {
+      grid-column: span 2;
+    }
+  }
+  .form-field label {
+    display: block;
+    font-size: 13px;
+    color: var(--color-text-muted);
+    font-weight: 500;
+    margin-bottom: 6px;
+    letter-spacing: 0.02em;
+  }
+  .form-field input,
+  .form-field textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    color: var(--color-text);
+    background: var(--color-bg);
+    transition: border-color 0.15s ease;
+  }
+  .form-field input:focus,
+  .form-field textarea:focus {
+    outline: none;
+    border-color: var(--color-primary);
+  }
+  .form-field textarea {
+    min-height: 90px;
+    resize: vertical;
+    font-family: var(--font-sans);
+  }
+  .form-submit {
+    margin-top: 12px;
+  }
+  .form-note {
+    margin-top: 18px;
+    font-size: 13px;
+    color: var(--color-text-muted);
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--color-border);
+    padding: 36px 0;
+    background: var(--color-bg);
+  }
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-size: 13px;
+    color: var(--color-text-muted);
+  }
+  .footer-meta {
+    display: flex;
+    gap: 24px;
+  }
+
+  /* Responsive */
+  @media (max-width: 720px) {
+    .hero { padding: 70px 0 64px; }
+    section { padding: 64px 0; }
+    .final-cta { padding: 70px 0; }
+    .topbar-cta { display: none; }
+    .hero-subhead { font-size: 18px; }
+    .section-lede { font-size: 17px; }
+    .hero-meta { gap: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="container topbar-inner">
+    <div class="lockup">
+      <div class="lockup-mark">DS</div>
+      <div class="lockup-text">
+        <div class="lockup-title">DSSE · IIT Bombay</div>
+        <div class="lockup-sub">Desai Sethi School of Entrepreneurship</div>
+      </div>
+    </div>
+    <a href="#request" class="topbar-cta">Request the brief</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-eyebrow">Inaugural cohort · Q3 2026</div>
+    <h1 class="hero-headline">Three days. Your actual work. Rebuilt.</h1>
+    <p class="hero-subhead">An IIT Bombay programme for senior leaders who already know AI is changing everything.</p>
+    <div class="hero-actions">
+      <a href="#request" class="btn-primary">Request the programme brief</a>
+      <a href="#what" class="btn-text">See what is inside &rsaquo;</a>
+    </div>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <strong>3 days residential</strong>
+        IIT Bombay, Powai
+      </div>
+      <div class="hero-meta-item">
+        <strong>25 to 30 senior leaders</strong>
+        Selection by invitation
+      </div>
+      <div class="hero-meta-item">
+        <strong>30-day follow-up</strong>
+        Built into the programme
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="container-narrow">
+    <div class="section-eyebrow">Why this exists</div>
+    <h2 class="section-title">A short, in-person, workflow-led programme.</h2>
+    <p class="section-lede">India's executive education market for AI and leadership has matured fast. A number of long-form online certificates are now widely available, giving individual leaders a structured strategic understanding of AI over several months. These programmes do their job well.</p>
+    <p class="section-lede">This programme occupies adjacent territory. Short-form, in-person at IIT Bombay, and built around the leader's own day-to-day workflows. Research, decision prep, pitch creation, sales prep, hiring, communication. From the senior leaders we have spoken with, this kind of personal-productivity programming is the help they say they want next, and it is not yet widely available in this format.</p>
+  </div>
+</section>
+
+<section id="what" class="alt">
+  <div class="container">
+    <div class="section-eyebrow">What makes this different</div>
+    <h2 class="section-title">Five things that set the programme apart.</h2>
+    <div class="diff-grid">
+      <div class="diff-card">
+        <div class="diff-card-num">01</div>
+        <div class="diff-card-title">Praca-demic positioning</div>
+        <div class="diff-card-body">Lead trainer is a practitioner who has lived inside AI workflows for three years. Anchored at a top-3 IIT.</div>
+      </div>
+      <div class="diff-card">
+        <div class="diff-card-num">02</div>
+        <div class="diff-card-title">Workflow-led pedagogy</div>
+        <div class="diff-card-body">Leaders bring their actual decks, research questions and hiring decisions into the room. Lectures are minimal.</div>
+      </div>
+      <div class="diff-card">
+        <div class="diff-card-num">03</div>
+        <div class="diff-card-title">Hands-on prototyping</div>
+        <div class="diff-card-body">By Day 2, every leader has built a working AI prototype for a real use case from their organisation.</div>
+      </div>
+      <div class="diff-card">
+        <div class="diff-card-num">04</div>
+        <div class="diff-card-title">30-day follow-up</div>
+        <div class="diff-card-body">A structured check-in 30 days later to review applied use, troubleshoot and lock in habit change.</div>
+      </div>
+      <div class="diff-card">
+        <div class="diff-card-num">05</div>
+        <div class="diff-card-title">Premium and intimate</div>
+        <div class="diff-card-body">Cohorts capped at 25 to 30 leaders. Selection by invitation through HR or self-nomination.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="journey">
+  <div class="container">
+    <div class="section-eyebrow">The participant journey</div>
+    <h2 class="section-title">Three days at IIT Bombay, plus a 30-day follow-up.</h2>
+    <p class="section-lede">A structured arc. Map your workflows on Day 1, build a working prototype on Day 2, lock the habit on Day 3, return 30 days later to review what stuck.</p>
+
+    <div class="journey">
+      <div class="journey-card">
+        <div class="journey-day">Day 1</div>
+        <div class="journey-title">Your workflows, mapped.</div>
+        <ul class="journey-list">
+          <li>Audit of how you currently spend a senior leader's week.</li>
+          <li>Walk through industry research, decision prep, pitch creation, sales prep, hiring and communication workflows.</li>
+          <li>Identify the 3 to 5 workflows where AI changes the most.</li>
+          <li>Live rebuild of the first workflow with the cohort.</li>
+        </ul>
+      </div>
+      <div class="journey-card">
+        <div class="journey-day">Day 2</div>
+        <div class="journey-title">Build a working prototype.</div>
+        <ul class="journey-list">
+          <li>A 90-minute prototyping session led by the operating partner.</li>
+          <li>Each leader builds a working AI tool for a real use case from their organisation.</li>
+          <li>Examples: a customer-query triager, a meeting summariser, a competitive-analysis bot.</li>
+          <li>No code required. Output is a usable prototype the leader takes home.</li>
+        </ul>
+      </div>
+      <div class="journey-card">
+        <div class="journey-day">Day 3</div>
+        <div class="journey-title">Lock the habit.</div>
+        <ul class="journey-list">
+          <li>Personal-life AI session: health, travel, finances, learning.</li>
+          <li>Build your own AI operating system: tools, prompts, workflows you will use.</li>
+          <li>Pitch session: each leader presents one workflow they will run differently next week.</li>
+          <li>Closing dinner with the faculty group and selected guests.</li>
+        </ul>
+      </div>
+      <div class="journey-card journey-followup">
+        <div class="journey-day">30 days later</div>
+        <div class="journey-title">A structured check-in, virtually.</div>
+        <ul class="journey-list">
+          <li>What worked, what did not, and why.</li>
+          <li>Live troubleshooting on any workflow that has not stuck.</li>
+          <li>One advanced workflow added to your operating system.</li>
+          <li>Cohort access continues for one year.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="outcomes" class="alt">
+  <div class="container">
+    <div class="section-eyebrow">What you walk out with</div>
+    <h2 class="section-title">Six concrete shifts within thirty days.</h2>
+    <p class="section-lede">Specific, measurable changes in how a senior leader spends a working week.</p>
+
+    <div class="outcomes">
+      <div class="outcome">
+        <div class="outcome-num">01</div>
+        <div class="outcome-text">A research workflow that turns a 3-day analyst task into a 90-minute task you do yourself.</div>
+      </div>
+      <div class="outcome">
+        <div class="outcome-num">02</div>
+        <div class="outcome-text">A pitch-deck workflow that produces board-quality output in two evenings.</div>
+      </div>
+      <div class="outcome">
+        <div class="outcome-num">03</div>
+        <div class="outcome-text">A sales-prep workflow that delivers prospect intelligence in 45 minutes.</div>
+      </div>
+      <div class="outcome">
+        <div class="outcome-num">04</div>
+        <div class="outcome-text">A working AI prototype built around a real use case from your organisation.</div>
+      </div>
+      <div class="outcome">
+        <div class="outcome-num">05</div>
+        <div class="outcome-text">A personal AI assistant for non-work tasks (health, travel, finances, learning) you actually use.</div>
+      </div>
+      <div class="outcome">
+        <div class="outcome-num">06</div>
+        <div class="outcome-text">A 30-day follow-up to review applied use and lock in the new habits.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="team">
+  <div class="container">
+    <div class="section-eyebrow">The team</div>
+    <h2 class="section-title">A practitioner, an academic, and an operator.</h2>
+    <p class="section-lede">The programme is delivered by a small faculty group assembled at DSSE for this initiative.</p>
+
+    <div class="team-grid">
+      <div class="team-member">
+        <div class="team-photo">DY</div>
+        <div class="team-role">Lead Trainer</div>
+        <div class="team-name">DY</div>
+        <p class="team-bio">Two decades in the startup ecosystem. Founding team at Ixigo, now listed. Built one of India's top-3 online chess learning platforms in 2019. Three years deep in AI-led product workflows. Moderates the AI Forum for INSEAD India alumni.</p>
+      </div>
+      <div class="team-member">
+        <div class="team-photo">SP</div>
+        <div class="team-role">Academic Anchor</div>
+        <div class="team-name">Prof. SP</div>
+        <p class="team-bio">Faculty at the Desai Sethi School of Entrepreneurship (DSSE), IIT Bombay. Popular instructor with senior leader cohorts. Frequent advisor to MoE and AICTE on entrepreneurship and innovation policy.</p>
+      </div>
+      <div class="team-member">
+        <div class="team-photo">NJ</div>
+        <div class="team-role">Operating Partner</div>
+        <div class="team-name">NCJ</div>
+        <p class="team-bio">15 years in India's startup ecosystem as founder, operator and mentor. Runs operations and go-to-market. Co-delivers the live AI-prototyping workshops where leaders build working prototypes for real use cases from their own organisations.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="format" class="cool">
+  <div class="container">
+    <div class="section-eyebrow">Format and logistics</div>
+    <h2 class="section-title">Built for senior leaders who travel light.</h2>
+
+    <div class="format-strip">
+      <div class="format-item">
+        <div class="format-item-label">Format</div>
+        <div class="format-item-value">3-day residential</div>
+      </div>
+      <div class="format-item">
+        <div class="format-item-label">Location</div>
+        <div class="format-item-value">IIT Bombay, Powai campus</div>
+      </div>
+      <div class="format-item">
+        <div class="format-item-label">Cohort size</div>
+        <div class="format-item-value">25 to 30 senior leaders</div>
+      </div>
+      <div class="format-item">
+        <div class="format-item-label">First cohort</div>
+        <div class="format-item-value">Q3 2026 target</div>
+      </div>
+      <div class="format-item">
+        <div class="format-item-label">Certification</div>
+        <div class="format-item-value">DSSE, IIT Bombay</div>
+      </div>
+      <div class="format-item">
+        <div class="format-item-label">Follow-up</div>
+        <div class="format-item-value">Virtual session at 30 days</div>
+      </div>
+    </div>
+    <p class="format-pricing-note">Pricing shared on application. Please request the programme brief.</p>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="container-narrow">
+    <div class="section-eyebrow">Frequently asked</div>
+    <h2 class="section-title">Questions HR teams ask before nominating.</h2>
+
+    <div class="faq">
+      <div class="faq-item">
+        <div class="faq-q">Who exactly is this for?</div>
+        <div class="faq-a">Mid-to-senior leaders in corporates: CXOs, business unit heads, function heads, partners. People whose week is dominated by knowledge work (research, decision prep, pitches, hiring, communication) and who would benefit from rebuilding those workflows around AI.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">How is this different from the longer online certificates already available?</div>
+        <div class="faq-a">The long-form online programmes do an excellent job of giving leaders a structured strategic understanding of AI over several months. This programme is short-form, in-person, and focused specifically on personal workflow change. Many participants who join us have already done one of the longer programmes and are looking for the practical layer that goes on top of it.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What does a leader need to know about AI before joining?</div>
+        <div class="faq-a">Working familiarity with ChatGPT or a similar tool is enough. The programme assumes you have heard the strategic AI conversation already and are ready to use the tools on your actual work. We will not spend time on AI history or technical foundations.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What does the 30-day follow-up actually include?</div>
+        <div class="faq-a">A structured virtual session where each leader reviews what they applied, what did not stick, and why. We troubleshoot specific workflows live, and add one advanced workflow to your operating system. Cohort access continues for one year through a private alumni group.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Can we send a single-company cohort?</div>
+        <div class="faq-a">Yes. We run custom cohorts for individual organisations alongside our open cohorts. The format is similar but the case material and prototyping use cases are tailored to your organisation. Please request the brief and we will discuss.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What is the application and selection process?</div>
+        <div class="faq-a">Either HR-nominated or self-nomination. After your enquiry, we set up a 20-minute call to understand fit. We confirm seats roughly four weeks before the cohort. Cohorts close once 30 confirmed seats are filled.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Can the programme be run on our company premises?</div>
+        <div class="faq-a">For inaugural cohorts we are holding the format at IIT Bombay because the campus context is part of the experience. Once we have run several cohorts, we will consider on-site delivery for larger custom engagements.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What is the certification?</div>
+        <div class="faq-a">A certificate of completion from the Desai Sethi School of Entrepreneurship (DSSE), IIT Bombay, awarded after the 30-day follow-up has been completed.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="final-cta" id="request">
+  <div class="container-narrow">
+    <div class="section-eyebrow" style="color: rgba(255,255,255,0.7);">Take the next step</div>
+    <h2 class="section-title">Request the programme brief.</h2>
+    <p class="final-cta-lede">The inaugural cohort runs in Q3 2026. Cohorts are intentionally small. To discuss bringing your team, share a few details below or set up a 20-minute introduction call.</p>
+    <a href="#form" class="btn-primary">Request the brief</a>
+  </div>
+</section>
+
+<section class="form-section" id="form">
+  <div class="container-narrow">
+    <div class="section-eyebrow">Request the brief</div>
+    <h2 class="section-title">Tell us a little about your team.</h2>
+    <p class="section-lede">We will reply within two working days with the full programme brief and a proposed time for a 20-minute introduction call.</p>
+
+    <form class="form-grid" onsubmit="event.preventDefault(); document.getElementById('form-success').style.display='block'; this.style.display='none';">
+      <div class="form-field">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" required>
+      </div>
+      <div class="form-field">
+        <label for="designation">Designation</label>
+        <input type="text" id="designation" name="designation" required>
+      </div>
+      <div class="form-field">
+        <label for="company">Company</label>
+        <input type="text" id="company" name="company" required>
+      </div>
+      <div class="form-field">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required>
+      </div>
+      <div class="form-field full">
+        <label for="phone">Phone (optional)</label>
+        <input type="tel" id="phone" name="phone">
+      </div>
+      <div class="form-field full">
+        <label for="notes">Anything specific you would like the brief to cover? (optional)</label>
+        <textarea id="notes" name="notes" placeholder="For example: we are exploring this for our top 25 senior managers, with a focus on the BFSI context."></textarea>
+      </div>
+      <div class="full">
+        <button type="submit" class="btn-primary form-submit">Send request</button>
+        <div class="form-note">We do not share your details with third parties. The brief will reach you within two working days.</div>
+      </div>
+    </form>
+
+    <div id="form-success" style="display: none; padding: 32px; background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--radius-lg); margin-top: 36px;">
+      <div class="section-eyebrow" style="margin-bottom: 12px;">Request received</div>
+      <h3 style="font-family: var(--font-serif); font-weight: 500; font-size: 22px; margin-bottom: 12px;">Thank you. We will be in touch.</h3>
+      <p style="font-size: 16px; color: var(--color-text-muted); line-height: 1.6;">The full programme brief and a proposed time for a 20-minute introduction call will reach you within two working days.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container footer-inner">
+    <div>The AI-Augmented Leader · DSSE, IIT Bombay</div>
+    <div class="footer-meta">
+      <span>Inaugural cohort: Q3 2026</span>
+      <span>Working draft v1</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
